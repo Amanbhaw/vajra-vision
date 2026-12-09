@@ -39,3 +39,18 @@ gcc -std=c11 -Wall -Wextra -Werror -O3 vajra_vlm_v15_final.c -ljpeg -lpng -lz -o
 - Photos and already-dense pages are detected and passed through unchanged.
 - Output file size is capped at the input size (never inflates).
 - Verified end-to-end: strict `-Werror` build clean, AddressSanitizer + UBSan clean.
+
+## License
+
+Source-available under the **PolyForm Noncommercial License 1.0.0** (see [LICENSE](LICENSE)).
+
+- **Noncommercial use is free**: research, study, evaluation, hobby and personal
+  projects, and use by nonprofits, schools, and public institutions.
+- **Commercial use requires a separate license** from the author: using it in or
+  for a business, a product, or a paid service.
+
+### Commercial licensing / custom integration
+
+Want to use this in a commercial product, or need help integrating it into your
+VLM pipeline (including edge/Jetson deployment)? Open an issue on this repo, or
+reach the author via GitHub at https://github.com/Amanbhaw.
