@@ -10,3 +10,11 @@ vajra_vlm_v15.c
 vajra_vlm_v15_final.c
 *.o
 vajra
+
+# Python build
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.venv/

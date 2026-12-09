@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vajra-vision"
+version = "1.0.0"
+description = "Cut VLM (GPT/Claude/Gemini vision) image tokens by cropping whitespace and resampling to the tile budget, keeping text readable. Output never larger than input."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "PolyForm-Noncommercial-1.0.0" }
+authors = [{ name = "Amanbhaw" }]
+keywords = ["vlm", "vision", "tokens", "openai", "image", "optimization", "ocr", "llm", "cost"]
+dependencies = [
+    "numpy>=1.20",
+    "Pillow>=9.0",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Multimedia :: Graphics",
+    "Intended Audience :: Developers",
+]
+
+[project.urls]
+Homepage = "https://github.com/Amanbhaw/vajra-vision"
+Source = "https://github.com/Amanbhaw/vajra-vision"
+
+[project.scripts]
+vajra-vision = "vajra_vision.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

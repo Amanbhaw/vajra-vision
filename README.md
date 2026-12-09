@@ -20,17 +20,42 @@ recognition floor (text is preserved, a stray digit can be misread); the `--stri
 mode passes those through so OCR stays byte-stable. A real VLM reads small text more
 robustly than tesseract, so default mode keeps the full token saving.
 
-## Build
+## Install (Python)
 
 ```
-gcc -std=c11 -Wall -Wextra -Werror -O3 vajra_vlm_v15_final.c -ljpeg -lpng -lz -o vajra
+pip install vajra-vision
 ```
 
-## Run
+## Use (Python)
+
+Command line:
 
 ```
-./vajra input.jpg output.jpg            # default: maximum token saving (for VLM APIs)
-./vajra input.jpg output.jpg --strict   # strict OCR mode: byte-stable for legacy OCR
+vajra-vision input.png output.jpg            # default: maximum token saving (for VLM APIs)
+vajra-vision input.png output.jpg --strict   # strict OCR mode: byte-stable for legacy OCR
+```
+
+In code:
+
+```python
+from vajra_vision import optimize_image, optimize_bytes, openai_tokens
+
+res = optimize_image("screenshot.png", "small.jpg")
+print(res.out_tokens, f"({res.token_pct}%)")   # e.g. 255 (-76%)
+
+# or work on bytes, e.g. right before an API call
+out_bytes, res = optimize_bytes(open("screenshot.png", "rb").read())
+```
+
+`strict=True` passes small/mixed-font pages (<=11px text) through unchanged, for
+byte-stable OCR. The Python package is a faithful port of the C core and produces
+the same token counts; it depends only on `numpy` and `Pillow`.
+
+## Build the C version (fastest, for edge/batch)
+
+```
+gcc -std=c11 -Wall -Wextra -Werror -O3 vajra_vlm.c -ljpeg -lpng -lz -o vajra
+./vajra input.jpg output.jpg [--strict]
 ```
 
 ## Honest scope
