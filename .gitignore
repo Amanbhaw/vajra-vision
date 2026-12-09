@@ -1,0 +1,12 @@
+*.zip
+vajra_token_crop*.c
+vajra_vision_opt.c
+vajra_vision_v3.c
+vajra_vision_v7_clean.c
+vajra_vlm_cli.c
+vajra_vlm_v11.c
+vajra_vlm_v12.c
+vajra_vlm_v15.c
+vajra_vlm_v15_final.c
+*.o
+vajra
